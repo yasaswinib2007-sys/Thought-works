@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-style: arial;
+          
+        }
+        
+        #product{
+           display:flex;
+           flex-wrap: wrap;
+           justify-content: space-evenly;
+           background-color: gray;
+        }
+       
+        #product div{
+            height:300px;
+            width:200px;
+            border-radius:10px;
+            background-color:white;
+            padding:15px;
+            margin:15px;
+            text-align: center;
+          
+        }
+        #product div img{
+            width:100%;
+        }
+             
+    </style>
+</head>
+<body>
+    
+        <div id="product"></div>
+        
+    
+    <script>
+        generateCart()
+        function generateCart(){
+            fetch( "https://dummyjson.com/products")
+            .then(function(r){return r.json()})
+            .then(function(d){gencard(d.products)
+                console.log(d.products)
+            })
+        }
+        
+       function gencard(p){
+            console.log(p)
+            p.forEach(function(pr){
+                var pcard=document.createElement("div")
+                var pimg=document.createElement("img")
+                pimg.src=pr.thumbnail
+                pcard.appendChild(pimg)
+                ptitle=document.createElement("h3")
+                ptitle.innerText=pr.title
+                pcard.appendChild(ptitle)
+                document.getElementById("product").appendChild(pcard)
+                
+            })
+        }
+    </script>
+</body>
+</html>
