@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table border="2">
+        <thead>
+           <tr>
+            <th>Name</th>
+            <th>Calories Perserving</th>
+            <th>Prepation Time</th>
+            <th>Cooking Time</th>
+            <th>Rating</th>
+            </tr>
+        </thead>
+        <tbody id="body"></tbody>
+    </table>
+    <button id="p" onclick="previous()"> Prev</button>
+    <button onclick="next()">Next</button>
+    <script>
+        var limit,skip
+        document.getElementById("p").disabled="true"
+        function recipes(){
+        fetch("https://dummyjson.com/recipes?limit=10&skip=0")
+        .then(function(r){return r.json()})
+        .then(function(d){
+            console.log(d)
+            genTable(d)
+        })
+    }
+    recipes()
+        function genTable(d){
+            
+            document.getElementById("body").innerText=""
+           d.recipes.forEach(function(r){
+            
+                var tr=document.createElement("tr")
+                var tdn=document.createElement("td")
+                tdn.innerText=r.name
+                tr.appendChild(tdn)
+                var tdc=document.createElement("td")
+                tdc.innerText=r.caloriesPerServing
+                tr.appendChild(tdc)
+                var tdp=document.createElement("td")
+                tdp.innerText=r.prepTimeMinutes
+                tr.appendChild(tdp)
+                 var tdcook=document.createElement("td")
+                tdcook.innerText=r.cookTimeMinutes
+                tr.appendChild(tdcook)
+                 var tdr=document.createElement("td")
+                tdr.innerText=r.rating
+                tr.appendChild(tdr)
+                 document.getElementById("body").appendChild(tr)
+           })
+        }
+        function previous(){
+            
+            skip=10
+            recipes()
+        }
+        function next(){
+           document.getElementById("p").disabled="false"
+           skip=10
+            recipes()
+        }
+
+    </script>
+</body>
+</html>
