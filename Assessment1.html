@@ -9,7 +9,7 @@
     <table border="2">
         <thead>
            <tr>
-            <th>Name</th>
+            <th onclick="sort('name')">Name</th>
             <th>Calories Perserving</th>
             <th>Prepation Time</th>
             <th>Cooking Time</th>
@@ -21,21 +21,33 @@
     <button id="p" onclick="previous()"> Prev</button>
     <button onclick="next()">Next</button>
     <script>
-        var limit,skip
-        document.getElementById("p").disabled="true"
-        function recipes(){
-        fetch("https://dummyjson.com/recipes?limit=10&skip=0")
+        var i=0,y=5
+        function sort(n){
+           n.recipes.sort((e1,e2)=>{
+                //d[name]
+                if(e1[name]<e2[name]){return -1}
+                else
+                return 1
+            recipes()
+                //genTable(d)
+            })
+        }
+        //document.getElementById("p").disabled="true"
+
+        function recipes(y){
+        fetch("https://dummyjson.com/recipes?"+y)
         .then(function(r){return r.json()})
         .then(function(d){
             console.log(d)
             genTable(d)
+            //sort(d)
         })
     }
     recipes()
         function genTable(d){
             
             document.getElementById("body").innerText=""
-           d.recipes.forEach(function(r){
+           d.recipes.slice(i,y).forEach(function(r){
             
                 var tr=document.createElement("tr")
                 var tdn=document.createElement("td")
@@ -57,14 +69,17 @@
            })
         }
         function previous(){
-            
-            skip=10
-            recipes()
+            i=i-5
+            y=y-5
+            //i=y-5
+            recipes(y)
+           // i=i-5
         }
         function next(){
-           document.getElementById("p").disabled="false"
-           skip=10
-            recipes()
+            i=i+5
+          // document.getElementById("p").disabled="false"
+            y=i+5
+            recipes(y)
         }
 
     </script>
